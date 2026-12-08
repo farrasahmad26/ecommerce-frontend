@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { Coffee, Scale, Truck, ShieldCheck, Headphones } from "lucide-react";
+import { Coffee, Scale, Truck, ShieldCheck, Headphones, Bean } from "lucide-react";
 import { getCategories } from "@/lib/catalog";
 
 const FEATURES = [
@@ -12,9 +12,9 @@ const FEATURES = [
 // `match` is looked up in the category names from the backend ("Coffee Grinder" -> grinder),
 // so the tiles keep working if a category's id changes.
 const COLLECTIONS = [
-    { Icon: Coffee, title: "Grinders", desc: "Consistent grind, every time.", match: "grinder" },
-    { Icon: Scale, title: "Scales", desc: "Weigh and time your brew.", match: "scale" },
-    { Icon: Coffee, title: "Kettles", desc: "Pour with precision.", match: "kettle" },
+    { Icon: Bean, title: "Arabica", desc: "Delicate flavors, rich aromas.", match: "arabica" },
+    { Icon: Bean, title: "Robusta", desc: "Bold taste, stronger kick.", match: "robusta" },
+    { Icon: Bean, title: "Blend", desc: "The best of both worlds.", match: "blend" },
 ];
 
 function CollectionTiles({hrefFor}: {hrefFor: (match: string) => string}) {

@@ -1,86 +1,109 @@
 # RevoCoffee — RevoShop Frontend
 
+**RevoCoffee** is a full-stack e-commerce application for coffee beans, built with Next.js and connected to a separate Flask REST API backend.
+
+## Project Links
+
+- **Live Demo:** https://revocoffee.vercel.app/
+- **Frontend Repository:** https://github.com/farrasahmad26/ecommerce-frontend
+- **Backend Repository:** https://github.com/farrasahmad26/ecommerce-backend
+- **Backend API:** https://module-2-farrasahmad26.onrender.com
+- **API Documentation:** https://documenter.getpostman.com/view/57322437/2sBYApzD2K
+
 ## Overview
 
-RevoCoffee is the RevoShop frontend: an online store for coffee equipment (grinders, scales, kettles and accessories), built with the Next.js App Router. Shoppers can browse and search the catalog, filter by category, availability and price, add items to a slide-out cart, check out with delivery, shipping and payment details, and follow or cancel their orders. Admins get a separate dashboard with store statistics and full management of products, categories, orders and users.
+RevoCoffee is the frontend of RevoShop, an online store for coffee beans.
 
-The frontend talks to a separate REST API (the Module 2 Flask backend, deployed on Render) through the `NEXT_PUBLIC_API_BASE_URL` environment variable. Authentication uses a JWT returned by the backend; the user session and the cart are kept in the browser with `localStorage`.
+Built with the Next.js App Router, the application allows shoppers to browse and search the product catalog, filter products by category, availability, and price, manage their shopping cart, complete checkout, and track or cancel orders.
 
-### Demo accounts
+It also provides a dedicated admin dashboard with store statistics and management features for products, categories, orders, and users.
 
-The login page lists these accounts with a one-click "Use this account" button.
+The frontend communicates with a separate REST API built with Python Flask and deployed on Render. The API URL is configured through the `NEXT_PUBLIC_API_BASE_URL` environment variable.
 
-| Role  | Email             | Password      |
-| ----- | ----------------- | ------------- |
+Authentication uses JWT tokens returned by the backend. The user session and shopping cart are persisted in the browser using `localStorage`.
+
+## Demo Accounts
+
+The login page provides demo accounts with a one-click **Use this account** option.
+
+| Role | Email | Password |
+|---|---|---|
 | Admin | `admin@email.com` | `Password123` |
-| User  | `jhon@email.com`  | `Password123` |
+| User | `jhon@email.com` | `Password123` |
+
+> **Note:** These are public demonstration credentials. Do not use them for personal or sensitive information.
 
 ## Features Implemented
 
-### Storefront pages
+### Storefront Pages
 
-| Page | Route | What it does |
-| --- | --- | --- |
-| Home | `/` | Hero banner, store highlights, "Shop by Collection" tiles that link to each category's products. |
-| Product listing | `/products` | Product grid with sidebar filters (availability, category, price range), sorting, and a product count. The selected category is kept in the URL (`?category=1,3`). |
-| Product detail | `/products/[slug]` | Product image, price, stock status, description and Add to Cart. Uses a readable slug URL; unknown slugs show a "Product not found" page. |
-| Search | `/products/search?q=` | Results for a product-name search, with the same filters and sorting as the product listing. |
-| Category listing | `/categories` | Image tiles for every active category; each tile opens the filtered product listing. |
-| Cart | `/cart` (and cart drawer) | Full-page version of the cart drawer: quantities, remove, order note, subtotal and checkout. |
-| Checkout | `/checkout` | Delivery address, shipping method (Reguler / Fast / Cargo), payment method (Credit card / GoPay / QRIS), order summary and validation. Login required. |
-| My orders | `/orders` | Upcoming and previous orders with a progress bar, totals and Cancel Order for pending orders. Login required. |
-| Order detail | `/orders/[id]` | Items, totals, order note, customer and delivery details, and an activity timeline. Login required. |
-| Login | `/login` | Login form plus the demo accounts panel. Redirects back to the page the user came from (`?next=`). |
-| Register | `/register` | Account registration with validation that appears once a field is touched. |
+| Page | Route | Description |
+|---|---|---|
+| Home | `/` | Hero banner, store highlights, and collection tiles linking to product categories. |
+| Product Listing | `/products` | Product grid with availability, category, and price filters, sorting, and product count. Selected categories are reflected in URL query parameters. |
+| Product Detail | `/products/[slug]` | Product image, price, stock status, description, and Add to Cart functionality. |
+| Search | `/products/search?q=` | Product search results with filtering and sorting. |
+| Categories | `/categories` | Category image tiles linking to filtered product listings. |
+| Cart | `/cart` | Shopping cart with quantity updates, item removal, order notes, subtotal, and checkout. |
+| Checkout | `/checkout` | Delivery address, shipping method, payment method, order summary, and validation. Login required. |
+| My Orders | `/orders` | Order history, order progress, totals, and cancellation for eligible pending orders. Login required. |
+| Order Detail | `/orders/[id]` | Order items, totals, customer and delivery information, notes, and activity timeline. Login required. |
+| Login | `/login` | Login form, demo account shortcuts, and redirect to the previously requested page. |
+| Register | `/register` | User registration with form validation. |
 
-### Admin dashboard (admin role only)
+### Admin Dashboard
 
-| Page | Route | What it does |
-| --- | --- | --- |
-| Store overview | `/dashboard` | Revenue, orders, average order value and new customers vs the previous period; revenue chart, order status, payment/shipping/province breakdowns; top products, revenue by category, stock alerts, never-sold products and oldest pending orders. Period: 7 days, 30 days, 90 days or 12 months (WIB). |
-| Product management | `/dashboard/products` | Searchable, sortable, paginated product table with Active/Deactive status, bulk deactivate and reactivate. |
-| Product editor | `/dashboard/products/new`, `/dashboard/products/[id]` | Create or edit name, category, price, stock, description and image URL, with live image preview and validation. |
-| Category management | `/dashboard/categories`, `/new`, `/[id]` | Category table with number of active products; create, edit, deactivate and reactivate (categories with active products can't be deactivated). |
-| Orders management | `/dashboard/orders`, `/[id]` | One row per order with customer, amount and status; search, status and date filters; quick "Mark as completed" / "Cancel"; detail page to update the status. |
-| User management | `/dashboard/users`, `/new`, `/[id]` | Users table with role and status filters; create users, change role, reset password, deactivate and reactivate. Admins can't demote or deactivate themselves. |
+Admin dashboard pages are restricted to users with the admin role.
 
-A collapsible admin sidebar links all dashboard pages. Unlike the cart drawer, the page next to it stays usable while it's open.
+| Page | Route | Description |
+|---|---|---|
+| Store Overview | `/dashboard` | Revenue, order statistics, average order value, new customers, charts, payment and shipping breakdowns, top products, category revenue, and stock alerts. Supports 7-day, 30-day, 90-day, and 12-month periods using WIB. |
+| Product Management | `/dashboard/products` | Searchable, sortable, paginated product table with activation and deactivation controls. |
+| Product Editor | `/dashboard/products/new`, `/dashboard/products/[id]` | Create and edit products, including name, category, price, stock, description, and image URL. |
+| Category Management | `/dashboard/categories`, `/dashboard/categories/new`, `/dashboard/categories/[id]` | Create, edit, deactivate, and reactivate categories. Categories with active products cannot be deactivated. |
+| Order Management | `/dashboard/orders`, `/dashboard/orders/[id]` | Search and filter orders by status and date, view order details, and update order status. |
+| User Management | `/dashboard/users`, `/dashboard/users/new`, `/dashboard/users/[id]` | Create users, change roles, reset passwords, and deactivate or reactivate accounts. Admins cannot demote or deactivate themselves. |
 
-### Major functionality
+The admin dashboard includes a collapsible sidebar for navigating between management pages.
 
-- **Authentication and roles.** Login and register against the backend. The JWT is sent as `Authorization: Bearer` on protected requests; an expired or revoked token logs the user out and returns them to login. `ProtectedRoute`, `AdminRoute` and `PublicOnlyRoute` guard pages by login state and role.
-- **Header.** Search overlay with live suggestions, account menu (greeting, My Orders, Logout) for logged-in users, and a dashboard shortcut for admins.
-- **Cart drawer.** Slides in from the right from any page: change quantities (capped at stock), remove items, add an order note, see free-shipping progress. Persisted in `localStorage`. Guests can use the cart and are asked to log in at checkout.
-- **Checkout to order.** Sends the cart items plus delivery, shipping and payment details to `POST /orders`. The backend recalculates shipping and the total. Card and GoPay numbers are never sent or stored.
-- **Search.** The search form submits to `/products/search?q=...`, so results can be refreshed, shared and navigated with the back button.
-- **Soft delete.** Products, categories and users are deactivated instead of deleted, so admins can reactivate them later.
-- **Feedback.** Inline success and error messages after saving, deactivating and cancelling, confirmation before destructive actions, loading skeletons and empty states.
+### Major Functionality
+
+- **Authentication and Authorization:** Login and registration through the backend API using JWT authentication. Protected routes are handled through `ProtectedRoute`, `AdminRoute`, and `PublicOnlyRoute`.
+- **Header and Navigation:** Search overlay with live suggestions, account menu, order history shortcut, logout, and admin dashboard navigation.
+- **Shopping Cart:** Slide-out cart drawer with quantity updates, stock validation, item removal, order notes, and free-shipping progress. Cart data is persisted using `localStorage`.
+- **Checkout:** Sends cart items, delivery details, shipping method, and payment method to the backend. The backend recalculates shipping costs and order totals.
+- **Search:** Search results use URL query parameters, allowing users to refresh, share, and navigate search results.
+- **Soft Delete:** Products, categories, and users are deactivated rather than permanently deleted, allowing admins to reactivate them.
+- **User Feedback:** Loading skeletons, empty states, inline success and error messages, and confirmation dialogs for destructive actions.
 
 ## Technologies Used
 
-- **Next.js 16** (App Router) — routing, server components, `next/form` for search.
-- **React 19** — UI and hooks.
-- **TypeScript** — static typing across the codebase.
-- **Tailwind CSS 4** — styling.
-- **`next/navigation`** — client-side navigation, redirects and URL search params.
-- **`localStorage`** — session (user + token), cart and order note persistence.
-- **`NEXT_PUBLIC_API_BASE_URL`** — environment variable that points the app at the backend API.
-- **Recharts** — charts on the admin store overview.
-- **lucide-react** and **react-icons** — icons.
-- **Playwright** — end-to-end tests, with a bundled mock backend.
-- **Vercel** — deployment platform.
+- **Next.js 16** — App Router and application routing.
+- **React 19** — UI components and hooks.
+- **TypeScript** — Static typing.
+- **Tailwind CSS 4** — Styling and responsive layouts.
+- **Recharts** — Admin dashboard charts and data visualization.
+- **lucide-react** and **react-icons** — Icons.
+- **localStorage** — Browser-side session and cart persistence.
+- **Playwright** — End-to-end testing.
+- **Vercel** — Frontend deployment.
 
 ## Project Structure
 
-```
+```text
 src/
-  app/            Pages (App Router). dashboard/ holds every admin page.
-  components/     UI components (header, cart drawer, editors, tables, ...).
-  context/        AuthContext, CartContext, AdminSidebarContext.
-  lib/            API client, checkout rules, order helpers, store statistics.
-tests/            Playwright specs.
-tests/mock-server Mock backend used by the tests.
-screenshot/       Screenshots used in this README.
+├── app/             # Next.js App Router pages
+│   └── dashboard/   # Admin dashboard pages
+├── components/      # Reusable UI components
+├── context/         # AuthContext, CartContext, AdminSidebarContext
+└── lib/             # API client, checkout rules, order helpers, store statistics
+
+tests/
+├── mock-server/     # Mock backend used by automated tests
+├── prod/            # Production E2E tests
+└── *.spec.ts        # Playwright test specifications
+
+screenshot/          # Screenshots used in this README
 ```
 
 ## How to Run the Project Locally
@@ -88,160 +111,209 @@ screenshot/       Screenshots used in this README.
 ### Prerequisites
 
 - Node.js 20+ and npm
-- The backend API running locally or deployed (Module 2 Flask service)
+- Backend API running locally or deployed
 
-### 1. Clone and install dependencies
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Revou-FSSE-Jun26/module-3-FarrasAhmadF.git
-cd module-3-FarrasAhmadF
+git clone https://github.com/farrasahmad26/ecommerce-frontend.git
+cd ecommerce-frontend
 npm install
 ```
 
-### 2. Configure environment variables
+### 2. Configure Environment Variables
 
-Copy the example file:
+Copy the example environment file:
 
 ```bash
 cp .env.example .env.local
 ```
 
-Then set the backend URL in `.env.local`:
+Configure the backend API URL in `.env.local`:
 
-```bash
+```env
 NEXT_PUBLIC_API_BASE_URL=http://localhost:5000
 ```
 
-`NEXT_PUBLIC_API_BASE_URL` must point to the backend REST API. All product, category, auth, order and user requests go to this URL. The backend must allow the frontend's origin in its CORS settings (`CORS_ORIGINS`).
+For the deployed backend, use:
 
-### 3. Start the development server
+```env
+NEXT_PUBLIC_API_BASE_URL=https://module-2-farrasahmad26.onrender.com
+```
+
+`NEXT_PUBLIC_API_BASE_URL` must point to the backend REST API. Product, category, authentication, order, and user requests are sent to this URL.
+
+The backend must also allow the frontend origin through its CORS configuration (`CORS_ORIGINS`).
+
+### 3. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open [http://localhost:3000](http://localhost:3000).
 
-### 4. Production build (optional)
+### 4. Production Build (Optional)
 
 ```bash
 npm run build
 npm run start
 ```
 
-## How to Run the Test Suite
+## Testing
 
-The project has **240 Playwright end-to-end tests** (80 scenarios × Chromium, Firefox and WebKit) in 20 spec files. When you run them, Playwright starts a mock backend (`tests/mock-server/server.mjs`) on port `4000` and the Next.js dev server with `NEXT_PUBLIC_API_BASE_URL` pointing at the mock, so the real backend is **not** needed.
+The project includes **240 Playwright end-to-end tests**, covering 80 scenarios across Chromium, Firefox, and WebKit, organized into 20 spec files.
 
-### 1. Install the Playwright browsers (first time only)
+The automated test suite starts a mock backend from `tests/mock-server/server.mjs` on port `4000` and runs the Next.js development server against that mock API. The real backend is not required for the standard test suite.
+
+### 1. Install Playwright Browsers
+
+Run this command the first time:
 
 ```bash
 npx playwright install
 ```
 
-### 2. Run all tests
+### 2. Run All Tests
 
 ```bash
 npx playwright test --workers=1
 ```
 
-One worker is the most reliable locally, because all tests share a single dev server.
+One worker is recommended locally because the tests share a single development server.
 
-### 3. Useful variations
+### 3. Useful Test Commands
 
 ```bash
-# One spec file
+# Run a specific test file
 npx playwright test tests/checkout.spec.ts
 
-# One browser
+# Run tests in Chromium only
 npx playwright test --project=chromium
 
-# Watch the browser
+# Run tests with a visible browser
 npx playwright test --headed
 
-# Interactive UI runner
+# Open the interactive UI runner
 npx playwright test --ui
 ```
 
-### 4. View the HTML report
+### 4. View the HTML Report
 
 ```bash
 npx playwright show-report
 ```
 
-The GitHub Actions workflow (`.github/workflows/playwright.yml`) runs the same suite on every push to `main`.
+The GitHub Actions workflow (`.github/workflows/playwright.yml`) runs the standard test suite on every push to the `main` branch.
 
-### 5. Production E2E tests (live Vercel URL)
+### 5. Production E2E Tests
 
-`tests/prod/` holds a separate suite that runs against the deployed site and the real backend, with no mocks. It uses its own config (`playwright.prod.config.ts`, Chromium only, one worker) and is not part of the mock suite above.
+The `tests/prod/` directory contains a separate end-to-end test suite that runs against the deployed application and its real backend without mocks.
 
-| Spec | Journey |
-| --- | --- |
-| `auth.prod.spec.ts` | Register a new account → wrong password is rejected → log in → log out |
-| `shopping.prod.spec.ts` | Products list → product detail → add to cart → checkout (QRIS) → order detail → cancel the order |
-| `admin-crud.prod.spec.ts` | Admin logs in → creates a product → edits it → deletes (deactivates) it → it disappears from the shop |
+It uses `playwright.prod.config.ts`, runs on Chromium with one worker, and is separate from the standard mock-based test suite.
+
+| Spec | Test Journey |
+|---|---|
+| `auth.prod.spec.ts` | Register a new account, reject an incorrect password, log in, and log out. |
+| `shopping.prod.spec.ts` | Browse products, view product details, add to cart, complete checkout using QRIS, view order details, and cancel the order. |
+| `admin-crud.prod.spec.ts` | Admin logs in, creates a product, edits it, deactivates it, and verifies that it disappears from the storefront. |
+
+Run the production tests with:
 
 ```bash
 npm run test:prod
 ```
 
-By default it targets `https://revocoffee.vercel.app` with the demo accounts. Override with environment variables if needed:
+By default, the suite targets:
 
-```bash
-BASE_URL=https://your-app.vercel.app E2E_ADMIN_EMAIL=... E2E_ADMIN_PASSWORD=... npm run test:prod
+```text
+https://revocoffee.vercel.app
 ```
 
-These tests write real data: each run registers one `e2e<timestamp>@email.com` user, creates one cancelled order for the demo user, and leaves one deactivated `E2E Test Product <timestamp>` product. The report is saved to `playwright-report-prod/`.
+You can override the target URL and admin credentials using environment variables:
+
+```bash
+BASE_URL=https://your-app.vercel.app \
+E2E_ADMIN_EMAIL=... \
+E2E_ADMIN_PASSWORD=... \
+npm run test:prod
+```
+
+> **Warning — Production Data Modification**
+>
+> Production E2E tests interact with the live application and real production database. They are not mock tests and will create or modify persistent data.
+>
+> Each run:
+>
+> - Registers a new user with an `e2e<timestamp>@email.com` email address.
+> - Creates and cancels an order using the demo user.
+> - Creates and deactivates an `E2E Test Product <timestamp>` product.
+>
+> These records are not automatically cleaned up by the test suite. Run production tests only when you understand and accept these side effects. Avoid running them against a store containing important customer data.
+>
+> Production test reports are saved in `playwright-report-prod/`.
 
 ## Screenshots
 
-### Home
-![Home page](./screenshot/Homepage.png)
+### Storefront
 
-### Product listing
-![Product listing](./screenshot/Products-page.png)
+#### Home
+![Home page](Homepage.png)
 
-### Product detail
-![Product detail](./screenshot/Products-detail-page.png)
+#### Product Listing
+![Product listing](Products-page.png)
 
-### Search results
-![Search results](./screenshot/product-search-page.png)
+#### Product Detail
+![Product detail](Products-detail-page.png)
 
-### Category listing
-![Category listing](./screenshot/category-page.png)
+#### Search Results
+![Search results](product-search-page.png)
 
-### Cart drawer
+#### Category Listing
+![Category listing](category-page.png)
+
+#### Cart Drawer
 ![Cart drawer](./screenshot/cart-drawer.png)
 
-### Cart page
+#### Cart Page
 ![Cart page](./screenshot/cart-page.png)
 
-### Checkout
+#### Checkout
 ![Checkout](./screenshot/checkout-page.png)
 
-### My orders
+#### My Orders
 ![My orders](./screenshot/orders-page.png)
 
-### Order detail
+#### Order Detail
 ![Order detail](./screenshot/orders-detail-page.png)
 
-### Register
+#### Register
 ![Register](./screenshot/register-page.png)
 
-### Login
+#### Login
 ![Login](./screenshot/login-page.png)
 
-### Admin dashboard — store overview
+### Admin Dashboard
+
+#### Store Overview
 ![Admin dashboard](./screenshot/admin-dashboard-page.png)
 
-### Admin — product management
+#### Product Management
 ![Admin product management](./screenshot/admin-products-management-page.png)
 
-### Admin — category management
+#### Category Management
 ![Admin category management](./screenshot/admin-category-management-page.png)
 
-### Admin — orders management
+#### Order Management
 ![Admin orders management](./screenshot/admin-orders-management-page.png)
 
-### Admin — user management
+#### User Management
 ![Admin user management](./screenshot/admin-user-management-page.png)
+
+---
+
+## Author
+
+**Farras Ahmad Fajari**
+
+GitHub: [@farrasahmad26](https://github.com/farrasahmad26)
